@@ -1,0 +1,84 @@
+﻿@* Khai báo model truyền từ Controller sang View *@
+@model IEnumerable<QL_PhongKham.Models.Doctor>
+
+    @* Container chính của trang *@
+    <div class="container py-4">
+
+        @* Thanh tiêu đề và nút thêm bác sĩ *@
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            @* Tiêu đề trang *@
+            <h2 class="fw-bold text-primary">Đội Ngũ Bác Sĩ Chuyên Gia</h2>
+
+            @* Nút chuyển sang trang thêm bác sĩ *@
+            <a href="/Doctor/Create" class="btn btn-primary rounded-pill px-4 shadow-sm">
+
+                @* Icon dấu cộng *@
+                <i class="fa fa-plus me-2"></i>
+
+                Thêm Bác Sĩ
+            </a>
+        </div>
+
+        @* Hàng chứa danh sách bác sĩ *@
+        <div class="row g-4">
+
+            @* Duyệt từng bác sĩ trong Model *@
+            @foreach (var item in Model)
+            {
+                @* Mỗi bác sĩ chiếm 1 cột *@
+                <div class="col-md-4 col-lg-3">
+
+                    @* Card hiển thị thông tin bác sĩ *@
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4 h-100 doctor-card">
+
+                        @* Khu vực ảnh đại diện *@
+                        <div class="position-relative mb-3">
+
+                            @* Ảnh avatar tạo tự động theo tên bác sĩ *@
+                            <img src="https://ui-avatars.com/api/?name=@item.FullName&background=random&color=fff&size=128&bold=true"
+                                 class="rounded-circle border border-4 border-white shadow-sm"
+                                 alt="@item.FullName"
+                                 width="110">
+
+                            @* Chấm xanh thể hiện trạng thái đang hoạt động *@
+                            <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle p-2"
+                                  title="Đang trực">
+                            </span>
+                        </div>
+
+                        @* Hiển thị họ tên bác sĩ *@
+                        <h5 class="fw-bold mb-1">@item.FullName</h5>
+
+                        @* Hiển thị chuyên khoa *@
+                        <p class="text-primary small fw-bold text-uppercase mb-3">
+                            @item.Specialty
+                        </p>
+
+                        @* Khu vực nút chức năng *@
+                        <div class="d-grid gap-2 mt-auto">
+
+                            @* Nút xem hồ sơ chi tiết *@
+                            <button class="btn btn-outline-primary btn-sm rounded-pill">
+                                Hồ sơ chi tiết
+                            </button>
+
+                            @* Khu vực link sửa và xóa *@
+                            <div class="d-flex justify-content-center mt-2 gap-3 text-muted">
+
+                                @* Link xóa bác sĩ *@
+                                <a href="#" class="text-decoration-none small hover-danger">
+                                    <i class="fa fa-trash"></i> Xóa
+                                </a>
+
+                                @* Link sửa thông tin bác sĩ *@
+                                <a href="#" class="text-decoration-none small hover-primary">
+                                    <i class="fa fa-edit"></i> Sửa
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
