@@ -1,0 +1,130 @@
+﻿@* Khai báo kiểu dữ liệu cho Model là một danh sách các đối tượng Patient [cite: 1] *@
+@model IEnumerable<QL_PhongKham.Models.Patient>
+
+<div class="container-fluid p-4" style="background-color: #f4f7fe; min-height: 100vh;">
+    @* --- PHẦN TIÊU ĐỀ VÀ NÚT THÊM MỚI --- *@
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold text-dark mb-1">Hệ Thống Quản Lý Bệnh Nhân</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="#">Admin</a></li>
+                    <li class="breadcrumb-item active">Bệnh nhân</li> [cite: 2]
+                </ol>
+            </nav>
+        </div>
+        <div class="col-auto">
+            @* Nút dẫn đến Action 'Create' để thêm bệnh nhân mới [cite: 2, 3] *@
+            <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold">
+                <i class="fa-solid fa-user-plus me-2"></i>THÊM BỆNH NHÂN MỚI [cite: 3]
+            </a>
+        </div>
+    </div>
+
+    @* --- PHẦN THẺ THỐNG KÊ (WIDGET) --- *@
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 border-start border-5 border-primary">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="fa-solid fa-users text-primary fs-4"></i> [cite: 4]
+                    </div>
+                    <div>
+                        <h6 class="text-muted small fw-bold mb-0">TỔNG HỒ SƠ</h6> [cite: 5]
+                        @* Đếm tổng số lượng phần tử trong danh sách Model [cite: 5] *@
+                        <span class="fs-4 fw-bold">@Model.Count()</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* --- BẢNG DANH SÁCH CHI TIẾT --- *@
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden"> [cite: 6]
+        <div class="card-header bg-white py-3 border-0">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold text-dark">Danh sách chi tiết</h5>
+                @* Thanh tìm kiếm nhanh (Giao diện) [cite: 7] *@
+                <div class="input-group style-search">
+                    <span class="input-group-text bg-light border-0"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control bg-light border-0" placeholder="Tìm kiếm bệnh nhân..."> [cite: 7]
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 border-0">MÃ BN</th> [cite: 8]
+                        <th class="border-0">THÔNG TIN BỆNH NHÂN</th> [cite: 8]
+                        <th class="border-0">LIÊN HỆ</th> [cite: 8]
+                        <th class="border-0">ĐỊA CHỈ</th> [cite: 9]
+                        <th class="border-0">NGÀY TẠO</th> [cite: 9]
+                        <th class="text-end pe-4 border-0">THAO TÁC</th> [cite: 9]
+                    </tr>
+                </thead>
+                <tbody>
+                    @* Vòng lặp duyệt qua từng bệnh nhân trong danh sách [cite: 10] *@
+                    @foreach (var item in Model)
+                    {
+                        <tr class="patient-row"> [cite: 11]
+                            @* Hiển thị ID bệnh nhân [cite: 11] *@
+                            <td class="ps-4 text-muted small fw-bold">#BN-@item.Id</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    @* Avatar tự động lấy chữ cái đầu của tên bệnh nhân [cite: 12, 13] *@
+                                    <div class="avatar-sm bg-primary bg-opacity-10 text-primary rounded-circle me-3 d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+                                        @item.FullName.Substring(0, 1).ToUpper() [cite: 13]
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark fs-6">@item.FullName</div> [cite: 14]
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill" style="font-size: 10px;">Đã kích hoạt</span> [cite: 15]
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @* Hiển thị số điện thoại [cite: 16] *@
+                                <div class="small"><i class="fa-solid fa-phone text-muted me-2"></i>@item.PhoneNumber</div>
+                            </td>
+                            <td>
+                                @* Hiển thị địa chỉ với hiệu ứng cắt bớt văn bản nếu quá dài [cite: 17, 18] *@
+                                <div class="small text-truncate" style="max-width: 150px;">
+                                    <i class="fa-solid fa-location-dot text-muted me-2"></i>@item.Address [cite: 18]
+                                </div>
+                            </td>
+                            <td>
+                                @* Hiển thị ngày tạo hồ sơ định dạng Ngày/Tháng/Năm [cite: 19] *@
+                                <span class="text-secondary small">@item.CreatedDate.ToString("dd/MM/yyyy")</span>
+                            </td>
+                            <td class="text-end pe-4">
+                                @* Nhóm các nút hành động (Sửa, Xem, Xóa) [cite: 20] *@
+                                <div class="btn-group shadow-sm rounded-pill bg-white">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-white text-success border-0 px-3"><i class="fa-solid fa-pen"></i></a> [cite: 20]
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-white text-primary border-0 px-3"><i class="fa-solid fa-circle-info"></i></a> [cite: 21]
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-white text-danger border-0 px-3"><i class="fa-solid fa-trash"></i></a> [cite: 21]
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* --- PHẦN TÙY CHỈNH GIAO DIỆN (CSS) --- *@
+<style>
+    /* Hiệu ứng chuyển động cho dòng khi di chuột qua [cite: 23] */
+    .patient-row { transition: all 0.3s ease; }
+    /* Hiệu ứng làm nổi bật dòng và đổi con trỏ thành dạng tay cầm khi hover [cite: 23, 24] */
+    .patient-row:hover { background-color: #f8fbff !important; transform: scale(1.002); cursor: pointer; }
+    /* Định dạng độ rộng và bo góc cho ô tìm kiếm [cite: 24, 25] */
+    .style-search { width: 300px; border-radius: 10px; overflow: hidden; }
+    /* Định dạng font cho avatar nhỏ [cite: 25] */
+    .avatar-sm { font-size: 14px; letter-spacing: 1px; }
+    /* Đổi màu nền nút khi di chuột qua [cite: 25, 26] */
+    .btn-group .btn:hover { background-color: #f8f9fa; }
+    /* Màu nền xanh nhạt cho nhãn trạng thái thành công [cite: 26] */
+    .bg-success-subtle { background-color: #e8f5e9; }
+</style>

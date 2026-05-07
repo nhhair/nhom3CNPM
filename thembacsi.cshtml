@@ -1,0 +1,77 @@
+﻿@* Khai báo model Doctor để liên kết dữ liệu với View *@
+@model QL_PhongKham.Models.Doctor
+
+@* Container Bootstrap giúp căn giữa và tạo khoảng cách *@
+<div class="container py-4">
+
+    @* Card giao diện form thêm bác sĩ *@
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto" style="max-width: 500px;">
+
+        @* Tiêu đề form *@
+        <h4 class="fw-bold text-center mb-4">Thêm Bác Sĩ Mới</h4>
+
+        @* Form gửi dữ liệu đến action Create trong Controller *@
+        <form asp-action="Create">
+
+            @* Phần nhập họ và tên bác sĩ *@
+            <div class="mb-3">
+
+                @* Label hiển thị tên trường nhập *@
+                <label class="form-label small fw-bold">Họ và Tên</label>
+
+                @* 
+                    asp-for="FullName" liên kết với thuộc tính FullName trong model Doctor
+                    form-control: tạo giao diện đẹp bằng Bootstrap
+                    rounded-pill: bo tròn ô nhập
+                    placeholder: chữ gợi ý
+                    required: bắt buộc nhập dữ liệu
+                *@
+                <input asp-for="FullName"
+                       class="form-control rounded-pill"
+                       placeholder="Nhập tên bác sĩ..."
+                       required />
+            </div>
+
+            @* Phần chọn chuyên khoa *@
+            <div class="mb-3">
+
+                @* Tiêu đề dropdown *@
+                <label class="form-label small fw-bold">Chuyên Khoa</label>
+
+                @* 
+                    asp-for="Specialty" liên kết với thuộc tính Specialty trong model
+                    form-select: tạo dropdown đẹp bằng Bootstrap
+                *@
+                <select asp-for="Specialty" class="form-select rounded-pill">
+
+                    @* Danh sách chuyên khoa *@
+                    <option value="Nội tổng quát">Nội tổng quát</option>
+                    <option value="Ngoại khoa">Ngoại khoa</option>
+                    <option value="Nhi khoa">Nhi khoa</option>
+                    <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+
+                </select>
+            </div>
+
+            @* Khu vực chứa các nút chức năng *@
+            <div class="d-grid gap-2">
+
+                @* 
+                    Nút submit:
+                    Khi bấm sẽ gửi toàn bộ dữ liệu form lên Controller
+                *@
+                <button type="submit"
+                        class="btn btn-primary rounded-pill shadow-sm">
+                    Lưu thông tin
+                </button>
+
+                @* Nút quay lại trang danh sách bác sĩ *@
+                <a href="/Doctor"
+                   class="btn btn-light rounded-pill">
+                    Quay lại
+                </a>
+
+            </div>
+        </form>
+    </div>
+</div>
